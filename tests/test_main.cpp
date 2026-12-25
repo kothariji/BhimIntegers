@@ -71,6 +71,9 @@ typedef BhimInteger B;
 
 static std::mt19937_64 rng(20261225);
 
+// Uniform-ish index in [0, n), safe where size_t is 32 bits.
+static std::size_t rnd(std::size_t n) { return static_cast<std::size_t>(rng() % n); }
+
 static std::string randomDigits(std::size_t n) {
     std::string s;
     s.push_back(static_cast<char>('1' + rng() % 9));
@@ -79,7 +82,7 @@ static std::string randomDigits(std::size_t n) {
 }
 
 static B randomBig(std::size_t maxDigits, bool allowNegative = true) {
-    std::size_t n = 1 + rng() % maxDigits;
+    std::size_t n = 1 + rnd(maxDigits);
     std::string s = randomDigits(n);
     // Sometimes produce limb patterns that stress carries/borrows.
     switch (rng() % 6) {
@@ -349,7 +352,7 @@ static void testMultiply() {
     // Karatsuba vs. schoolbook on raw limbs, sizes around and well above the threshold.
     using namespace bhim::detail;
     for (int iter = 0; iter < 300; ++iter) {
-        std::size_t an = 1 + rng() % 260, bn = 1 + rng() % 260;
+        std::size_t an = 1 + rnd(260), bn = 1 + rnd(260);
         if (iter % 3 == 0) bn = an;  // balanced
         if (iter % 7 == 0) an = an * 4 + 3;  // very unbalanced
         limbs_t a(an), b(bn);
@@ -426,7 +429,7 @@ static void testDivision() {
     using bhim::detail::kBase;
     const char* topLimbs[] = {"1", "499999999", "500000000", "500000001", "999999999", "100000000"};
     for (int iter = 0; iter < 3000; ++iter) {
-        std::size_t bl = 2 + rng() % 12;
+        std::size_t bl = 2 + rnd(12);
         std::string bs = topLimbs[rng() % 6];
         for (std::size_t i = 1; i < bl; ++i) {
             switch (rng() % 4) {
@@ -437,7 +440,7 @@ static void testDivision() {
             }
         }
         B b(bs);
-        B q = randomBig(9 * (1 + rng() % 14), false);
+        B q = randomBig(9 * (1 + rnd(14)), false);
         B r;
         switch (rng() % 3) {
             case 0: r = b - 1; break;
@@ -463,8 +466,8 @@ static void testDivision() {
     {
         using namespace bhim::detail;
         for (int iter = 0; iter < 250; ++iter) {
-            const std::size_t bn = kDivThreshold + rng() % 400;
-            const std::size_t an = bn + kDivThreshold + rng() % 900;
+            const std::size_t bn = kDivThreshold + rnd(400);
+            const std::size_t an = bn + kDivThreshold + rnd(900);
             limbs_t a(an), b(bn);
             const int pattern = iter % 5;
             for (std::size_t i = 0; i < an; ++i) a[i] = static_cast<limb_t>(rng() % kBase);
@@ -485,8 +488,8 @@ static void testDivision() {
         }
         // Constructed a = q*b + r through the public API at sizes that take the large path.
         for (int iter = 0; iter < 60; ++iter) {
-            B b = randomBig(9 * (kDivThreshold + rng() % 300), false) + 1;
-            B q = randomBig(9 * (kDivThreshold + rng() % 300));
+            B b = randomBig(9 * (kDivThreshold + rnd(300)), false) + 1;
+            B q = randomBig(9 * (kDivThreshold + rnd(300)));
             B r = randomBig(b.digitCount() - 1, false);
             B a = q * b + (q.isNegative() ? -r : r);
             std::pair<B, B> qr = divModBhim(a, b);
@@ -497,7 +500,7 @@ static void testDivision() {
 
     // Random identity: a == (a/b)*b + a%b, |a%b| < |b|, sign(a%b) in {0, sign(a)}.
     for (int i = 0; i < 3000; ++i) {
-        B a = randomBig(300), b = randomBig(1 + rng() % 150);
+        B a = randomBig(300), b = randomBig(1 + rnd(150));
         if (b.isZero()) continue;
         std::pair<B, B> qr = divModBhim(a, b);
         CHECK(qr.first * b + qr.second == a);
