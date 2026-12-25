@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T07:32:13+00:00",
+  "title": "Design System: BhimIntegers",
+  "extensions": {
+    "colorMeta": {
+      "ballpoint-blue": {
+        "role": "primary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "oklch(41.5% 0.170 265.8)",
+        "tonalRamp": [
+          "#020726",
+          "#0f2052",
+          "#223c83",
+          "#3759b8",
+          "#567cde",
+          "#80a2f3",
+          "#acc8ff",
+          "#daefff"
+        ]
+      },
+      "ballpoint-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Ballpoint",
+        "canonical": "oklch(34.1% 0.136 266.1)",
+        "tonalRamp": [
+          "#030920",
+          "#142249",
+          "#293e76",
+          "#405da7",
+          "#5f7fcc",
+          "#88a4e4",
+          "#b2c9fb",
+          "#deefff"
+        ]
+      },
+      "margin-red": {
+        "role": "secondary",
+        "displayName": "Margin Red",
+        "canonical": "oklch(58.2% 0.200 24.3)",
+        "tonalRamp": [
+          "#230000",
+          "#4e0005",
+          "#7e0915",
+          "#b21d27",
+          "#da4848",
+          "#f37d77",
+          "#ffaca5",
+          "#ffdcd6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(25.2% 0.029 263.9)",
+        "tonalRamp": [
+          "#090b10",
+          "#21252d",
+          "#3c424d",
+          "#5a6171",
+          "#7a8392",
+          "#9ea5b3",
+          "#c4c9d4",
+          "#ebeff6"
+        ]
+      },
+      "pencil-grey": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "oklch(44.7% 0.034 261.3)",
+        "tonalRamp": [
+          "#080b11",
+          "#20252f",
+          "#3b4250",
+          "#576273",
+          "#788396",
+          "#9ca6b5",
+          "#c2cad6",
+          "#eaeff7"
+        ]
+      },
+      "squared-paper": {
+        "role": "neutral",
+        "displayName": "Squared Paper",
+        "canonical": "oklch(99.3% 0.003 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "oklch(88.9% 0.035 241.5)",
+        "tonalRamp": [
+          "#070c10",
+          "#1d262e",
+          "#36444f",
+          "#516472",
+          "#728594",
+          "#97a7b4",
+          "#bfcbd5",
+          "#e7f0f7"
+        ]
+      },
+      "grid-edge": {
+        "role": "neutral",
+        "displayName": "Grid Edge",
+        "canonical": "oklch(79.9% 0.059 240.6)",
+        "tonalRamp": [
+          "#040c14",
+          "#162733",
+          "#2c4557",
+          "#45657d",
+          "#6587a0",
+          "#8ea9be",
+          "#b7ccdd",
+          "#e2f1fc"
+        ]
+      },
+      "page-white": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "code-paper": {
+        "role": "neutral",
+        "displayName": "Code Paper",
+        "canonical": "oklch(98.1% 0.005 247.9)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#404244",
+          "#5f6164",
+          "#808385",
+          "#a3a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.9% 0.017 242.4)",
+        "tonalRamp": [
+          "#090c0e",
+          "#212629",
+          "#3c4348",
+          "#5a6269",
+          "#7b848b",
+          "#9fa6ac",
+          "#c4cacf",
+          "#ebeff2"
+        ]
+      },
+      "blue-wash": {
+        "role": "neutral",
+        "displayName": "Blue Wash",
+        "canonical": "oklch(96.2% 0.011 256.7)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5e6267",
+          "#7f8388",
+          "#a2a5aa",
+          "#c7c9cd",
+          "#edeff1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The h1 on the name label, once per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2, always on its squared-paper strip; 27px under 860px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 subsections in the reading column."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one-line pitch under the name label, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading prose, max 68ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Top links, contents links, buttons (600)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table heads and list titles, Pencil Grey, sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks; inline code at 0.86em."
+      },
+      "hand-sum": {
+        "displayName": "Hand (sum)",
+        "purpose": "The worked limb sum; carries in Kalam 700 20px red."
+      },
+      "hand-entry": {
+        "displayName": "Hand (entry)",
+        "purpose": "Name-label entries and handwritten inputs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "label-lift",
+        "value": "0 1px 2px rgba(27,34,48,.06), 0 8px 24px -12px rgba(27,34,48,.18)",
+        "purpose": "The masthead name label only; every other surface is flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ink-in",
+        "value": "220ms cubic-bezier(.16, 1, .3, 1), clip-path inset(0 100% 0 0) to inset(0), opacity .4 to 1",
+        "purpose": "Worked-sum result cells write on left to right. The only animation; off under reduced motion."
+      },
+      {
+        "name": "state-colour",
+        "value": "150-180ms ease-out",
+        "purpose": "Colour, border and opacity changes on buttons, toggles, copy chips."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px), 120ms ease-out",
+        "purpose": "Button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "no-right-column",
+        "value": "1240px"
+      },
+      {
+        "name": "mobile",
+        "value": "860px"
+      }
+    ],
+    "grid": {
+      "square": "16px",
+      "rail": "248px",
+      "gridOffset": "8px (0 under 860px)",
+      "marginRule": "two 1.5px #d8343a lines, 5px apart, at rail - 8px",
+      "note": "Squared paper is the committed world, restricted to the frame (masthead, rail, h2 opener strips). The detector advisory codex-grid-background is an intentional exception here; the reading column never gets the grid."
+    },
+    "syntax": {
+      "keyword": "#1f3fa6",
+      "type": "#1f3fa6",
+      "string": "#8a4b0f",
+      "function": "#0f4c5c",
+      "comment": "#667487 italic",
+      "foreground": "#1b2230",
+      "background": "#f6f9fc"
+    },
+    "brand": {
+      "logo": "assets/logo.svg",
+      "banner": "assets/banner.svg",
+      "favicon": "site/public/favicon.svg",
+      "generator": "site/scripts/make_brand.py (text outlined to SVG paths from Schibsted Grotesk)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The download action: ink fill, turns ballpoint blue on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Download BhimInteger.h</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid #1b2230;border-radius:4px;font:600 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;background:#1b2230;color:#fff;text-decoration:none;cursor:pointer;transition:background-color .18s ease-out,border-color .18s ease-out,transform .12s ease-out}.ds-btn-primary:hover{background:#1f3fa6;border-color:#1f3fa6}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #1f3fa6;outline-offset:3px}"
+    },
+    {
+      "name": "Copy Include Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action carrying the include line in mono and a Copy state cell.",
+      "html": "<button class=\"ds-btn-copy\" type=\"button\"><code>#include \"BhimInteger.h\"</code><span class=\"ds-state\">Copy</span></button>",
+      "css": ".ds-btn-copy{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid #1b2230;border-radius:4px;font:600 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;background:#fff;color:#1b2230;cursor:pointer;transition:color .18s ease-out,border-color .18s ease-out,transform .12s ease-out}.ds-btn-copy code{font:400 14px 'JetBrains Mono',ui-monospace,monospace}.ds-btn-copy .ds-state{font-size:13px;color:#4a5568;border-left:1px solid #dbe6ef;padding-left:10px;min-width:52px}.ds-btn-copy:hover{border-color:#1f3fa6;color:#1f3fa6}.ds-btn-copy:active{transform:translateY(1px)}.ds-btn-copy:focus-visible{outline:2px solid #1f3fa6;outline-offset:3px}"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky white top bar with wordmark and grotesk links.",
+      "html": "<nav class=\"ds-topbar\"><strong>BhimIntegers</strong><a href=\"#\">Docs</a><a href=\"#\">Reference</a><a href=\"#\">Speed</a><a href=\"#\">v2.0.0</a></nav>",
+      "css": ".ds-topbar{display:flex;align-items:center;gap:6px;height:60px;padding:0 32px;background:#fff;border-bottom:1px solid #dbe6ef;font:500 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif}.ds-topbar strong{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#1b2230;margin-right:auto}.ds-topbar a{color:#1b2230;text-decoration:none;padding:8px 10px;border-radius:4px}.ds-topbar a:hover{background:#eef3fa;color:#1f3fa6}.ds-topbar a:focus-visible{outline:2px solid #1f3fa6;outline-offset:3px}"
+    },
+    {
+      "name": "Contents Rail",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Contents on squared paper beside the double red margin rule; current item blue with a red tick.",
+      "html": "<div class=\"ds-rail\"><ol><li><a href=\"#\">Quick start</a></li><li><a href=\"#\" aria-current=\"true\">Arithmetic</a></li><li><a href=\"#\">Functions</a></li></ol><i></i></div>",
+      "css": ".ds-rail{position:relative;width:248px;padding:24px 28px 24px 32px;background-color:#fbfdff;background-image:linear-gradient(#c7def0 1px,transparent 1px),linear-gradient(90deg,#c7def0 1px,transparent 1px);background-size:16px 16px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif}.ds-rail i{position:absolute;top:0;bottom:0;left:240px;width:5px;border-left:1.5px solid #d8343a;border-right:1.5px solid #d8343a}.ds-rail ol{list-style:none;margin:0;padding:0}.ds-rail a{position:relative;display:block;padding:7px 0;color:#1b2230;text-decoration:none;font-weight:500;font-size:15px}.ds-rail a:hover{color:#1f3fa6}.ds-rail a[aria-current=true]{color:#1f3fa6;font-weight:700}.ds-rail a[aria-current=true]::after{content:'';position:absolute;right:-28px;top:50%;width:22px;border-top:2px solid #d8343a}"
+    },
+    {
+      "name": "Name Label",
+      "kind": "card",
+      "refersTo": "",
+      "description": "The notebook-cover label holding the h1; the only lifted element.",
+      "html": "<div class=\"ds-label\"><h1>BhimIntegers</h1><dl><div><dt>Name</dt><dd>BhimInteger.h</dd></div><div><dt>Subject</dt><dd>integers bigger than long long</dd></div></dl></div>",
+      "css": ".ds-label{background:#fff;border:1.5px solid #1b2230;padding:22px 28px 18px;box-shadow:0 1px 2px rgba(27,34,48,.06),0 8px 24px -12px rgba(27,34,48,.18);max-width:520px}.ds-label h1{margin:0 0 14px;font:800 56px/1 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.035em;color:#1b2230}.ds-label dl{margin:0}.ds-label dl div{display:grid;grid-template-columns:76px 1fr;align-items:baseline;padding:6px 0 2px}.ds-label dt{font:500 13px 'Schibsted Grotesk',sans-serif;color:#4a5568}.ds-label dd{margin:0;font:400 22px/1.15 Kalam,'Comic Neue',cursive;color:#1f3fa6;border-bottom:1px solid #1b2230;padding:0 0 3px 4px}"
+    },
+    {
+      "name": "Worked Sum",
+      "kind": "custom",
+      "refersTo": "hand-input",
+      "description": "Editable limb arithmetic: handwritten inputs, operation toggle, red carries, blue rule.",
+      "html": "<div class=\"ds-worked\"><div class=\"ds-form\"><input value=\"999999999999999999\" aria-label=\"First number\"><span class=\"ds-ops\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">+</button><button role=\"radio\" aria-checked=\"false\">−</button><button role=\"radio\" aria-checked=\"false\">×</button></span><input value=\"1\" aria-label=\"Second number\"></div><div class=\"ds-sum\"><span></span><span class=\"c\">1</span><span class=\"c\">1</span><span></span><span></span><span></span><span>999999999</span><span>999999999</span><span>+</span><span></span><span></span><span>1</span><i></i><span></span><span>1</span><span>000000000</span><span>000000000</span></div></div>",
+      "css": ".ds-worked{width:min(100%,560px);background-color:#fbfdff;background-image:linear-gradient(#c7def0 1px,transparent 1px),linear-gradient(90deg,#c7def0 1px,transparent 1px);background-size:16px 16px;padding:16px}.ds-form{display:grid;grid-template-columns:1.7fr auto 1fr;gap:12px;align-items:end;margin-bottom:18px}.ds-form input{width:100%;font:400 19px/1.3 Kalam,'Comic Neue',cursive;color:#1f3fa6;background:rgba(255,255,255,.7);border:none;border-bottom:1.5px solid #1f3fa6;border-radius:0;padding:4px 6px 2px;text-align:right}.ds-form input:focus-visible{outline:2px solid #1f3fa6;outline-offset:2px;background:#fff}.ds-ops{display:flex;border:1.5px solid #1f3fa6;border-radius:4px;overflow:hidden;background:#fff}.ds-ops button{width:34px;height:34px;border:0;background:none;font:400 22px/1 Kalam,cursive;color:#1f3fa6;cursor:pointer;transition:background-color .15s ease-out}.ds-ops button+button{border-left:1px solid #9cc3e0}.ds-ops button:hover{background:#eef3fa}.ds-ops button[aria-checked=true]{background:#1f3fa6;color:#fff}.ds-sum{display:grid;grid-template-columns:auto repeat(3,max-content);column-gap:.6em;width:max-content;margin-left:auto;font:400 30px/1.55 Kalam,'Comic Neue',cursive;color:#1f3fa6;text-align:right}.ds-sum .c{font:700 20px/1 Kalam,cursive;color:#d8343a;align-self:end}.ds-sum i{grid-column:1/-1;border-top:2.5px solid #1f3fa6;margin:4px 0 2px}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "Code Paper block with hairline border and a hover/touch copy chip.",
+      "html": "<div class=\"ds-code\"><pre><code><span class=\"k\">#include</span> <span class=\"s\">\"BhimInteger.h\"</span>\nBhimInteger f = <span class=\"f\">factBhim</span>(100); <span class=\"m\">// 158 digits, exact</span></code></pre><button class=\"ds-copy\">Copy</button></div>",
+      "css": ".ds-code{position:relative}.ds-code pre{margin:0;font:400 14.5px/1.65 'JetBrains Mono',ui-monospace,monospace;background:#f6f9fc;color:#1b2230;border:1px solid #dbe6ef;border-radius:4px;padding:18px 20px;overflow-x:auto}.ds-code .k{color:#1f3fa6}.ds-code .s{color:#8a4b0f}.ds-code .f{color:#0f4c5c}.ds-code .m{color:#667487;font-style:italic}.ds-copy{position:absolute;top:8px;right:8px;font:600 12px 'Schibsted Grotesk',sans-serif;color:#4a5568;background:#fff;border:1px solid #dbe6ef;border-radius:3px;padding:5px 9px;cursor:pointer;opacity:0;transition:opacity .15s ease-out,color .15s ease-out}.ds-code:hover .ds-copy,.ds-copy:focus-visible{opacity:1}.ds-copy:hover{color:#1f3fa6;border-color:#9cc3e0}@media (hover:none){.ds-copy{opacity:1}}"
+    },
+    {
+      "name": "Pen Note",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A ballpoint margin correction for the one rule a reader must not miss.",
+      "html": "<div class=\"ds-pen\"><p class=\"ds-pen-sum\">−7 ÷ 2 = <s>−4</s> <span>−3</span></p><p><strong>Division truncates toward zero, exactly like <code>int</code>.</strong></p></div>",
+      "css": ".ds-pen{border-left:2px solid #1f3fa6;padding:2px 0 2px 20px;font:400 17px/1.6 'Source Serif 4',Georgia,serif;color:#1b2230}.ds-pen p{margin:0}.ds-pen-sum{font:400 26px/1.3 Kalam,'Comic Neue',cursive;color:#1f3fa6;margin-bottom:6px!important}.ds-pen-sum s{color:#d8343a;text-decoration-color:#d8343a;text-decoration-thickness:2px;margin:0 4px}.ds-pen code{font:400 .86em 'JetBrains Mono',monospace;background:#eef3fa;padding:.08em .34em;border-radius:3px}"
+    },
+    {
+      "name": "Corrections Table",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Answer-sheet table: v1 struck in red mono, v2 in blue mono, 'throws' in blue Kalam.",
+      "html": "<table class=\"ds-marked\"><thead><tr><th>Expression</th><th>v1 gave</th><th>v2 gives</th></tr></thead><tbody><tr><th><code>-5 * 3</code></th><td><s>15</s></td><td class=\"ok\">-15</td></tr><tr><th><code>factBhim(-3)</code></th><td><s>1</s></td><td class=\"ok w\">throws</td></tr></tbody></table>",
+      "css": ".ds-marked{width:100%;border-collapse:collapse;font:400 16px/1.45 'Source Serif 4',Georgia,serif;font-variant-numeric:tabular-nums;color:#1b2230}.ds-marked thead th{font:700 13px 'Schibsted Grotesk',sans-serif;color:#4a5568;text-align:left;padding:0 16px 8px 0;border-bottom:1.5px solid #1b2230}.ds-marked tbody th,.ds-marked tbody td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid #dbe6ef;font-weight:400}.ds-marked code{font:400 .86em 'JetBrains Mono',monospace;background:#eef3fa;padding:.08em .34em;border-radius:3px}.ds-marked s{font:400 17px 'JetBrains Mono',monospace;color:#d8343a;text-decoration-thickness:2px}.ds-marked .ok{font:500 16px 'JetBrains Mono',monospace;color:#1f3fa6}.ds-marked .ok.w{font:400 21px/1.2 Kalam,cursive}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Squared-Paper Exercise Book",
+    "overview": "BhimInteger does the long arithmetic you once worked by hand in a squared maths notebook, nine digits per limb with carries, so its documentation lives inside that notebook. The squared paper, the double red margin rule and the ballpoint blue are the frame: the masthead, the contents rail and a strip behind every section heading. Inside the frame, the reading column is plain ink on white, set for fast scanning by someone mid-contest.\n\nThe system is light, flat and quiet. It has one lifted object (the notebook-cover name label), one live object (the worked limb sum in the masthead) and one motion (ink writing on). Handwriting exists, but only where a person would actually write with a pen: label entries, worked sums, red-pen corrections. Everything a reader operates (navigation, buttons, tables, code) is set in type.\n\nThe world refuses the generic sidebar docs template and the dark neon dev-docs look. It reads as a well-kept exercise book that happens to be a reference manual.",
+    "keyCharacteristics": [
+      "Squared paper (16px grid) in the frame only; the reading column is white.",
+      "Double red margin rule beside the contents rail.",
+      "Ballpoint blue for links, worked sums, answers and the current-section state.",
+      "Three type families with fixed jobs (grotesk for structure, serif for reading, mono for code), plus Kalam handwriting reserved for pen marks.",
+      "Flat surfaces with hairline rules; the name label is the only lifted element."
+    ],
+    "rules": [
+      {
+        "name": "The Frame-Only Grid Rule",
+        "body": "Squared paper appears in the frame: masthead, contents rail, and the strip behind each h2. Body text, tables and code never sit on the grid.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen Colours Rule",
+        "body": "Blue writes, red corrects. Red marks what was wrong or carried; it never colours a background, a button or a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen-Mark Rule",
+        "body": "Kalam is used only where a person would write by hand: the name label's entries, the worked sum and its note, the pen-note sum, and correction words such as \"throws\" and \"wrong answer\". Numeric answers in tables stay in JetBrains Mono, coloured blue. Kalam never sets a heading, a button label, navigation or body prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Labels and table heads are sentence case at 13px bold. No uppercase tracked kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Sticker Rule",
+        "body": "The name label is the only lifted element. Cards, callouts, code blocks and buttons stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep squared paper (#fbfdff ground, #c7def0 lines, 16px squares) to the masthead, the contents rail and the h2 strips, aligned to the rail's grid.",
+      "Do put the double red margin rule (#d8343a, two 1.5px lines 5px apart) beside the contents rail.",
+      "Do use Ballpoint Blue (#1f3fa6) for links, answers, selected state and focus, and Margin Red only for carries, strike-throughs and errors.",
+      "Do show a correction by striking the wrong value in red next to the right one in blue.",
+      "Do keep reading text at 17px Source Serif 4 on white, capped at 68ch.",
+      "Do honour reduced motion: the ink-in reveal and smooth scrolling switch off."
+    ],
+    "donts": [
+      "Don't put the grid behind paragraphs, tables or code in the reading column.",
+      "Don't use Kalam for headings, buttons, navigation, body prose or numeric table answers.",
+      "Don't add tinted callout boxes; use the pen note.",
+      "Don't add shadows beyond the name label's lift.",
+      "Don't put uppercase tracked kickers or eyebrow labels above headings or blocks.",
+      "Don't use dark neon dev-docs styling or a dark code theme.",
+      "Don't fill surfaces or buttons with Margin Red."
+    ]
+  }
+}

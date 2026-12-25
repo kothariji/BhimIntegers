@@ -1,10 +1,13 @@
+![BhimIntegers: arbitrary-precision integers for C++, in one header](assets/banner.svg)
+
 # BhimIntegers
 
-### Arbitrary-precision integers for C++, in one header
-
-![Banner](https://github.com/kothariji/BhimIntegers/blob/master/Bhim%20Integers.jpg?raw=true)
-
 [![CI](https://github.com/kothariji/BhimIntegers/actions/workflows/ci.yml/badge.svg)](https://github.com/kothariji/BhimIntegers/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-kothariji.github.io%2FBhimIntegers-1f3fa6)](https://kothariji.github.io/BhimIntegers/)
+[![C++11](https://img.shields.io/badge/C%2B%2B-11%20to%2023-1b2230)](#installation)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1b2230)](LICENSE)
+
+**[Read the docs](https://kothariji.github.io/BhimIntegers/)**, with a live worked example, the full reference and benchmarks.
 
 `BhimInteger` is a signed integer type with no size limit. Use it when values outgrow
 `long long`: factorials, huge powers, modular arithmetic, competitive programming, or

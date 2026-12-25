@@ -1,0 +1,367 @@
+---
+import { Code } from "astro:components";
+import "../styles/site.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const repo = "https://github.com/kothariji/BhimIntegers";
+const version = "2.0.0";
+
+// Shiki theme in the notebook's inks: blue for language words, ink for the rest.
+const ink = {
+  name: "notebook",
+  type: "light",
+  colors: { "editor.background": "#f6f9fc", "editor.foreground": "#1b2230" },
+  tokenColors: [
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#667487", fontStyle: "italic" } },
+    { scope: ["keyword", "storage", "storage.type", "keyword.control", "meta.preprocessor", "keyword.control.directive"], settings: { foreground: "#1f3fa6" } },
+    { scope: ["string", "string.quoted"], settings: { foreground: "#8a4b0f" } },
+    { scope: ["constant.numeric"], settings: { foreground: "#1b2230", fontStyle: "" } },
+    { scope: ["entity.name.function", "support.function"], settings: { foreground: "#0f4c5c" } },
+    { scope: ["entity.name.type", "support.type", "storage.type.built-in"], settings: { foreground: "#1f3fa6" } },
+  ],
+};
+
+const sections = [
+  ["quick-start", "Quick start"],
+  ["numbers", "Making numbers"],
+  ["arithmetic", "Arithmetic"],
+  ["comparing", "Comparing"],
+  ["functions", "Functions"],
+  ["digits", "Digit tools"],
+  ["errors", "Errors"],
+  ["speed", "Speed"],
+  ["tested", "How it's tested"],
+  ["from-v1", "Coming from v1"],
+];
+
+const quickStart = `#include "BhimInteger.h"
+#include <iostream>
+
+int main() {
+    BhimInteger f = factBhim(100);                    // 158 digits, exact
+    BhimInteger p = powModBhim(3, 1000, 1000000007);  // 56888193
+
+    std::cout << f << "\\n" << p << "\\n";
+    std::cout << f / powBhim(10, 24) % 1000 << "\\n";  // mix freely with int
+}`;
+
+const readInput = `BhimInteger n;
+while (std::cin >> n) {          // reads like an int: sign, then digits
+    std::cout << n * n << "\\n";
+}`;
+
+const making = `BhimInteger a;                         // 0
+BhimInteger b = 42;                    // any integer type, even ULLONG_MAX
+BhimInteger c("-7832467326423873423435");  // decimal text, sign optional
+BhimInteger d = 123456789012345678901234567890_bhim;  // literal
+BhimInteger e = to_Bhim(std::string("007"));          // 7: leading zeros are fine
+
+std::string s = c.toString();          // or to_string(c)
+long long v   = b.toLongLong();        // throws if it doesn't fit
+bool small    = c.fits<long long>();   // false`;
+
+const arith = `BhimInteger a("-123456789012345678901234567890"), b = 987654321;
+
+a + b;   a - b;   a * b;   a / b;   a % b;   -a;
+a += 5;  a *= b;  a %= 1000000007;  ++a;  a--;
+(a + 1) * (2 - b) / 3;                 // ints and strings mix in anywhere
+
+auto [q, r] = divModBhim(a, b);        // one division, both results (C++17)`;
+
+const compare = `if (a < b) ...                          // == != < <= > >= all work
+BhimInteger::compare(a, b);             // -1, 0 or 1
+std::map<BhimInteger, int> seen;        // ordered keys
+std::unordered_set<BhimInteger> uniq;   // std::hash is provided`;
+
+const errors = `try {
+    BhimInteger x("12a");                // not a number
+} catch (const std::invalid_argument& e) {
+    std::cerr << e.what() << "\\n";      // BhimInteger: invalid integer "12a"
+}
+
+BhimInteger ok;
+if (!BhimInteger::tryParse(input, ok)) { /* no exception, just false */ }`;
+
+const fns: [string, string, string][] = [
+  ["absBhim(n)", "|n|", "—"],
+  ["maxBhim(a, b) · minBhim(a, b)", "the larger / smaller value", "—"],
+  ["powBhim(base, exp)", "base<sup>exp</sup> by binary exponentiation; 0<sup>0</sup> = 1; a negative exp gives the truncated value (1, ±1 or 0)", "domain_error for 0<sup>−n</sup>; overflow_error for an absurd exp"],
+  ["powModBhim(base, exp, m)", "base<sup>exp</sup> mod |m|, always in [0, |m|)", "domain_error if m = 0 or exp &lt; 0"],
+  ["factBhim(n)", "n! for 0 ≤ n &lt; 10<sup>9</sup>, by binary splitting", "domain_error if n &lt; 0"],
+  ["gcdBhim(a, b) · lcmBhim(a, b)", "greatest common divisor / least common multiple, never negative", "—"],
+  ["sqrtBhim(n)", "⌊√n⌋", "domain_error if n &lt; 0"],
+  ["divModBhim(a, b)", "pair { a / b, a % b } from one division", "domain_error if b = 0"],
+  ["n.digitCount()", "number of decimal digits (1 for 0)", "—"],
+  ["n.sign() · n.isZero() · n.isNegative() · n.isEven()", "quick tests, no allocation", "—"],
+  ["n.to&lt;T&gt;() · n.fits&lt;T&gt;()", "checked conversion to any integer type", "overflow_error if it doesn't fit"],
+];
+
+const digitFns: [string, string][] = [
+  ["revBhim(n)", "revBhim(-120) == -21"],
+  ["countBhim(n, d)", "countBhim(1666626, 6) == 5"],
+  ["eraseBhim(n, d)", "eraseBhim(1454474, 4) == 157"],
+  ["isPaliBhim(n)", "isPaliBhim(-12321) == true"],
+  ["sortBhim(n, desc = false)", "sortBhim(3021) == 123, sortBhim(3021, true) == 3210"],
+  ["digitSumBhim(n)", "digitSumBhim(-999) == 27"],
+];
+
+const bench: [string, string, string, string][] = [
+  ["multiply, 10k × 10k digits", "168.6 ms", "0.410 ms", "411×"],
+  ["pow(7, 5000)", "40.8 ms", "0.054 ms", "756×"],
+  ["factorial(3000)", "18.0 ms", "0.323 ms", "56×"],
+  ["multiply, 1k × 1k digits", "1.653 ms", "0.013 ms", "127×"],
+  ["add, 100k + 100k digits", "0.362 ms", "0.185 ms", "2×"],
+  ["divide, 20k digits / int", "0.073 ms", "0.033 ms", "2×"],
+  ["divide, 20k / 10k digits", "wrong answer", "0.853 ms", "—"],
+];
+
+// v1 answer (struck in red pen) → v2 answer (written in blue).
+const corrections: [string, string, string][] = [
+  ["-5 * 3", "(5", "-15"],
+  ["-5 * -3", "7-5", "15"],
+  ["-100 / 3", "0", "-33"],
+  ["100 / -3", "0--", "-33"],
+  ["10^23 / 10^23", "0", "1"],
+  ['"10" - "010"', "-", "0"],
+  ["maxBhim(5, 5)", "crash", "5"],
+  ["revBhim(-123)", "program exits", "-321"],
+  ["revBhim(120)", "021", "21"],
+  ["factBhim(-3)", "1", "throws"],
+  ["powBhim(0, -1)", "9223372036854775807", "throws"],
+  ["5 / 0", "0", "throws"],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BhimIntegers: big integers for C++ in one header</title>
+  <meta name="description" content="BhimIntegers is an arbitrary-precision integer type for C++11 and up, in a single header. Exact factorials, powers and modular arithmetic for competitive programming." />
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  <link rel="preload" href={`${base}/fonts/schibsted-grotesk-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={`${base}/fonts/source-serif-4-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content="BhimIntegers" />
+  <meta property="og:description" content="Big integers for C++ in one header." />
+  <meta name="theme-color" content="#fbfdff" />
+</head>
+<body>
+  <a class="skip" href="#quick-start">Skip to the docs</a>
+
+  <header class="topbar">
+    <a class="brand" href={`${base}/`} aria-label="BhimIntegers home">
+      <img src={`${base}/favicon.svg`} alt="" width="28" height="28" />
+      <span>BhimIntegers</span>
+    </a>
+    <nav class="toplinks" aria-label="Site">
+      <a href="#quick-start">Docs</a>
+      <a href="#functions">Reference</a>
+      <a href="#speed">Speed</a>
+      <a href={`${repo}/blob/master/CHANGELOG.md`}>v{version}</a>
+      <a class="gh" href={repo} aria-label="BhimIntegers on GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="masthead paper" aria-labelledby="title">
+    <div class="margin-rule" aria-hidden="true"></div>
+    <div class="mast-inner">
+      <div class="mast-left">
+        <div class="label">
+          <h1 id="title">BhimIntegers</h1>
+          <dl>
+            <div><dt>Name</dt><dd>BhimInteger.h</dd></div>
+            <div><dt>Subject</dt><dd>integers bigger than long long</dd></div>
+            <div><dt>Class</dt><dd>C++11 and up · GCC · Clang · MSVC</dd></div>
+          </dl>
+        </div>
+        <p class="lede">One header. Exact integers of any size, fast enough for contests, checked by 1.66&nbsp;million tests.</p>
+        <div class="actions">
+          <a class="btn primary" href={`${base}/BhimInteger.h`} download>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download BhimInteger.h
+          </a>
+          <button class="btn copy-line" type="button" data-copy='#include "BhimInteger.h"'>
+            <code>#include "BhimInteger.h"</code>
+            <span class="copy-state" aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <figure class="worked" aria-labelledby="worked-cap">
+        <figcaption id="worked-cap">Work it out <span>· nine digits per limb</span></figcaption>
+        <form class="worked-form" autocomplete="off" onsubmit="return false">
+          <label><span class="sr">First number</span><input id="wa" inputmode="numeric" spellcheck="false" value="999999999999999999" aria-describedby="worked-note" /></label>
+          <div class="ops" role="radiogroup" aria-label="Operation">
+            <button type="button" role="radio" aria-checked="true" data-op="+">+</button>
+            <button type="button" role="radio" aria-checked="false" data-op="-">−</button>
+            <button type="button" role="radio" aria-checked="false" data-op="*">×</button>
+          </div>
+          <label><span class="sr">Second number</span><input id="wb" inputmode="numeric" spellcheck="false" value="1" aria-describedby="worked-note" /></label>
+        </form>
+        <div class="sum" id="sum" aria-live="polite">
+          <!-- filled by the script; this static copy matches the default inputs -->
+          <div class="row carries"><span></span><span>1</span><span>1</span><span></span></div>
+          <div class="row"><span></span><span></span><span>999999999</span><span>999999999</span></div>
+          <div class="row"><span class="op">+</span><span></span><span></span><span>1</span></div>
+          <div class="rule"></div>
+          <div class="row total"><span></span><span>1</span><span>000000000</span><span>000000000</span></div>
+        </div>
+        <p class="worked-note" id="worked-note">Carried like on paper, nine digits at a time. That's how BhimInteger stores every number.</p>
+        <p class="worked-cpp"><code id="worked-cpp">BhimInteger("999999999999999999") + 1</code></p>
+      </figure>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="rail paper" aria-label="Contents">
+      <div class="margin-rule" aria-hidden="true"></div>
+      <details class="contents" open>
+        <summary>Contents</summary>
+        <nav>
+          <ol>
+            {sections.map(([id, name]) => <li><a href={`#${id}`} data-section={id}>{name}</a></li>)}
+          </ol>
+        </nav>
+      </details>
+    </aside>
+
+    <main class="doc" id="doc">
+      <section id="quick-start">
+        <h2>Quick start</h2>
+        <p>Put <code>BhimInteger.h</code> next to your solution and include it. There's nothing to build or link, and it needs only C++11.</p>
+        <Code code={quickStart} lang="cpp" theme={ink} />
+        <h3 id="online-judge">On an online judge</h3>
+        <p>Judges take a single file, so <code>#include "BhimInteger.h"</code> won't find the header there. Paste the header's contents above your solution instead. It's one self-contained file, so nothing else needs to come along.</p>
+        <h3 id="reading-input">Reading input</h3>
+        <Code code={readInput} lang="cpp" theme={ink} />
+        <p class="aside-note">Bad input sets <code>failbit</code> and leaves the number unchanged, just like reading an <code>int</code>.</p>
+      </section>
+
+      <section id="numbers">
+        <h2>Making numbers</h2>
+        <p>A <code>BhimInteger</code> can come from any built-in integer type, from decimal text, or from the <code>_bhim</code> literal. Text may start with one <code>+</code> or <code>-</code> and may have leading zeros. Anything else throws, including empty strings, spaces and letters.</p>
+        <Code code={making} lang="cpp" theme={ink} />
+      </section>
+
+      <section id="arithmetic">
+        <h2>Arithmetic</h2>
+        <p>Every operator works on any mix of <code>BhimInteger</code>, built-in integers and numeric strings, and on temporaries and <code>const</code> values.</p>
+        <Code code={arith} lang="cpp" theme={ink} />
+        <div class="pen-note" id="division-rule">
+          <p class="pen-sum" aria-label="minus 7 divided by 2 is minus 3, not minus 4">−7 ÷ 2 = <s>−4</s> <span>−3</span></p>
+          <p><strong>Division truncates toward zero, exactly like <code>int</code>.</strong> <code>-7 / 2 == -3</code> and <code>-7 % 2 == -1</code>: the remainder takes the sign of the dividend. Dividing by zero throws <code>std::domain_error</code>.</p>
+        </div>
+      </section>
+
+      <section id="comparing">
+        <h2>Comparing</h2>
+        <p>Numbers are always stored in normal form, so <code>BhimInteger("-0") == 0</code> and <code>BhimInteger("007") == 7</code>.</p>
+        <Code code={compare} lang="cpp" theme={ink} />
+      </section>
+
+      <section id="functions">
+        <h2>Functions</h2>
+        <p>Every function takes <code>BhimInteger</code>s, and built-in integers and strings convert automatically.</p>
+        <div class="table-wrap">
+          <table class="ref">
+            <thead><tr><th scope="col">Call</th><th scope="col">Gives</th><th scope="col">Throws</th></tr></thead>
+            <tbody>
+              {fns.map(([call, gives, throws]) => (
+                <tr><th scope="row">{call.split(" · ").map((c) => <code class="call" set:html={c} />)}</th><td class="gives" set:html={gives} /><td class="throws" set:html={throws} /></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="digits">
+        <h2>Digit tools</h2>
+        <p>These work on the decimal digits of |n| and keep the sign of n. A digit outside 0–9 throws <code>std::invalid_argument</code>.</p>
+        <div class="table-wrap">
+          <table class="ref two">
+            <thead><tr><th scope="col">Call</th><th scope="col">Example</th></tr></thead>
+            <tbody>{digitFns.map(([call, ex]) => <tr><th scope="row"><code>{call}</code></th><td><code>{ex}</code></td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="errors">
+        <h2>Errors</h2>
+        <p>BhimInteger never prints a message and never ends your program. When something can't be computed it throws one of three standard exceptions:</p>
+        <ul class="plain">
+          <li><code>std::invalid_argument</code>: text that isn't an integer, or a digit outside 0–9.</li>
+          <li><code>std::domain_error</code>: division by zero, the factorial or square root of a negative, zero to a negative power, or a bad modulus.</li>
+          <li><code>std::overflow_error</code>: <code>to&lt;T&gt;()</code> out of range, or an exponent or factorial too large to compute.</li>
+        </ul>
+        <Code code={errors} lang="cpp" theme={ink} />
+      </section>
+
+      <section id="speed">
+        <h2>Speed</h2>
+        <p>Numbers are stored in base 10<sup>9</sup>, nine decimal digits per 32-bit limb. Multiplication switches from schoolbook to Karatsuba above 40 limbs. Division uses Knuth's Algorithm D, with Burnikel–Ziegler recursion for huge operands. Powers use binary exponentiation, and factorials use binary splitting.</p>
+        <div class="table-wrap">
+          <table class="bench">
+            <caption>Same benchmark source for both versions, <code>g++ -O2</code>, Apple M4.</caption>
+            <thead><tr><th scope="col">Operation</th><th scope="col">v1</th><th scope="col">v2</th><th scope="col">Faster</th></tr></thead>
+            <tbody>{bench.map(([op, a, b, x]) => <tr><th scope="row">{op}</th><td class={a === "wrong answer" ? "wrong" : ""}>{a}</td><td>{b}</td><td class="x">{x}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>Well past contest sizes, <code>factBhim(100000)</code> takes about 0.25 s, a 1M × 1M-digit product about 0.8 s, and a 2M ÷ 1M-digit division about 1.6 s.</p>
+      </section>
+
+      <section id="tested">
+        <h2>How it's tested</h2>
+        <ul class="plain">
+          <li><strong>1,657,114 checks</strong> in the unit suite, including a 200,000-case differential fuzz against <code>__int128</code>, Karatsuba checked against schoolbook multiplication, and divisors built to force Knuth D's rare correction steps.</li>
+          <li><strong>25,150 reference results</strong> from Python's exact integers, with operands up to 20,000 digits.</li>
+          <li><strong>Every compiler, every standard</strong>: GCC and Clang from C++11 to C++23, AddressSanitizer and UBSan, 32-bit Linux, macOS, and Windows MSVC in CI.</li>
+        </ul>
+        <p>Run them yourself with <code>make test</code> from the repository.</p>
+      </section>
+
+      <section id="from-v1">
+        <h2>Coming from v1</h2>
+        <p>v2 is a rewrite. Most v1 code compiles unchanged, but every one of these v1 answers was wrong:</p>
+        <div class="table-wrap">
+          <table class="marked">
+            <thead><tr><th scope="col">Expression</th><th scope="col">v1 gave</th><th scope="col">v2 gives</th></tr></thead>
+            <tbody>{corrections.map(([e, bad, good]) => <tr><th scope="row"><code>{e}</code></th><td><s>{bad}</s></td><td class={good === "throws" ? "fixed word" : "fixed"}>{good}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h3 id="what-to-change">What to change</h3>
+        <ul class="plain">
+          <li>The header no longer does <code>using namespace std;</code>. Add it yourself (or write <code>std::</code>) and include <code>&lt;iostream&gt;</code>.</li>
+          <li>Invalid input throws instead of calling <code>exit(0)</code>.</li>
+          <li><code>cin &gt;&gt; n</code> stops at the first non-digit and sets <code>failbit</code> when there's no number.</li>
+          <li><code>factBhim(-1)</code>, <code>powBhim(0, -1)</code> and division by zero throw.</li>
+        </ul>
+        <p>v1 is kept at the <a href={`${repo}/tree/v1.0.0`}>v1.0.0 tag</a>. Every change is listed in the <a href={`${repo}/blob/master/CHANGELOG.md`}>changelog</a>.</p>
+      </section>
+
+      <footer class="foot">
+        <p>BhimIntegers v{version} · by Dhruv Kothari, Nishant Handge and Tanuj Mehta · <a href={`${repo}/blob/master/LICENSE`}>MIT license</a> · <a href={repo}>Source on GitHub</a></p>
+      </footer>
+    </main>
+
+    <aside class="onpage" aria-label="On this page">
+      <p class="onpage-title">On this page</p>
+      <ul class="onpage-links">
+        <li><a href="#online-judge">On an online judge</a></li>
+        <li><a href="#reading-input">Reading input</a></li>
+        <li><a href="#division-rule">How division rounds</a></li>
+        <li><a href="#functions">Function reference</a></li>
+        <li><a href="#errors">Which exception, when</a></li>
+        <li><a href="#from-v1">v1's wrong answers</a></li>
+      </ul>
+      <a class="side-link" href={`${base}/BhimInteger.h`} download>BhimInteger.h · v{version}</a>
+      <p class="onpage-small">One file, MIT, no dependencies.</p>
+      <Code code={`curl -O https://kothariji.github.io/BhimIntegers/BhimInteger.h`} lang="sh" theme={ink} wrap />
+    </aside>
+  </div>
+
+  <script src="../scripts/page.ts"></script>
+</body>
+</html>
