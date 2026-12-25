@@ -137,12 +137,14 @@ const corrections: [string, string, string][] = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BhimIntegers: big integers for C++ in one header</title>
-  <meta name="description" content="BhimIntegers is an arbitrary-precision integer type for C++11 and up, in a single header. Exact factorials, powers and modular arithmetic for competitive programming." />
+  <meta name="description" content="A big integer (BigInt) library for C++11 and up, in one header. Exact factorials, powers and modular arithmetic, fast enough for competitive programming." />
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
   <link rel="preload" href={`${base}/fonts/schibsted-grotesk-latin.woff2`} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={`${base}/fonts/source-serif-4-latin.woff2`} as="font" type="font/woff2" crossorigin />
   <link rel="canonical" href={new URL("/", Astro.site).href} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BhimIntegers" />
   <meta property="og:url" content={new URL("/", Astro.site).href} />
   <meta property="og:title" content="BhimIntegers: big integers for C++ in one header" />
   <meta property="og:description" content="Exact integers of any size for C++11 and up, in a single header. Fast enough for contests, checked by 1.66 million tests." />
@@ -161,7 +163,19 @@ const corrections: [string, string, string][] = [
     programmingLanguage: "C++",
     license: "https://opensource.org/licenses/MIT",
     version,
-    author: { "@type": "Person", name: "Dhruv Kothari", url: "https://kothariji.in/" },
+    // The same Person kothariji.in describes, by its @id, so both sites name one author.
+    author: {
+      "@type": "Person",
+      "@id": "https://kothariji.in/#person",
+      name: "Dhruv Kothari",
+      url: "https://kothariji.in/",
+      sameAs: ["https://github.com/kothariji"],
+    },
+    contributor: [
+      { "@type": "Person", name: "Nishant Handge" },
+      { "@type": "Person", name: "Tanuj Mehta" },
+    ],
+    keywords: "big integer, BigInt, arbitrary precision, C++, header-only, competitive programming",
   })} />
   <meta name="theme-color" content="#fbfdff" />
 </head>
@@ -362,7 +376,7 @@ const corrections: [string, string, string][] = [
       </section>
 
       <footer class="foot">
-        <p>BhimIntegers v{version} · by Dhruv Kothari, Nishant Handge and Tanuj Mehta · <a href={`${repo}/blob/master/LICENSE`}>MIT license</a> · <a href={repo}>Source on GitHub</a></p>
+        <p>BhimIntegers v{version} · by <a href="https://kothariji.in/" rel="author">Dhruv Kothari</a>, Nishant Handge and Tanuj Mehta · <a href="https://kothariji.in/builds/">More builds</a> · <a href={`${repo}/blob/master/LICENSE`}>MIT license</a> · <a href={repo}>Source on GitHub</a></p>
       </footer>
     </main>
 
