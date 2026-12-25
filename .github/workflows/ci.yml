@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.cxx }} ${{ matrix.std }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+        std: [c++11, c++17, c++20]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: make test CXX=${{ matrix.cxx }} STD=${{ matrix.std }}
+      - name: Sample
+        run: make sample CXX=${{ matrix.cxx }} STD=${{ matrix.std }}
+
+  sanitizers:
+    name: Sanitizers ${{ matrix.cxx }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: ASan + UBSan
+        run: make sanitize CXX=${{ matrix.cxx }} STD=c++17
+
+  linux-32bit:
+    name: Linux 32-bit (g++ -m32)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install multilib
+        run: sudo apt-get update && sudo apt-get install -y g++-multilib
+      - name: Test
+        run: make test CXX=g++ CXXFLAGS="-O2 -m32"
+
+  macos:
+    name: macOS clang
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: make test CXX=clang++ STD=c++17
+      - name: Sanitizers
+        run: make sanitize CXX=clang++ STD=c++17 BUILD=build-san
+
+  windows:
+    name: Windows MSVC ${{ matrix.std }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        std: [c++14, c++20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build
+        shell: cmd
+        run: |
+          cl /nologo /std:${{ matrix.std }} /EHsc /W4 /permissive- /O2 tests\test_main.cpp /Fe:test_main.exe || exit /b 1
+          cl /nologo /std:${{ matrix.std }} /EHsc /W4 /permissive- /O2 tests\test_vectors.cpp /Fe:test_vectors.exe || exit /b 1
+          cl /nologo /std:${{ matrix.std }} /EHsc /W4 /permissive- /O2 tests\test_compile.cpp tests\odr_second_tu.cpp /Fe:test_compile.exe || exit /b 1
+      - name: Test
+        shell: cmd
+        run: |
+          test_compile.exe || exit /b 1
+          test_main.exe || exit /b 1
+          python tests\gen_vectors.py vectors.txt || exit /b 1
+          test_vectors.exe vectors.txt || exit /b 1

@@ -1,0 +1,8 @@
+build/
+build-*/
+*.o
+*.obj
+*.exe
+a.out
+vectors.txt
+.DS_Store
