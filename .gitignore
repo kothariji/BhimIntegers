@@ -6,3 +6,5 @@ build-*/
 a.out
 vectors.txt
 .DS_Store
+.impeccable/review/
+.impeccable/questions/

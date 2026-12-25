@@ -1,0 +1,13 @@
+{
+  "name": "bhimintegers-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-header.mjs && astro dev",
+    "build": "node scripts/copy-header.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3"
+  }
+}
