@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// GitHub Pages project site: https://kothariji.github.io/BhimIntegers/
+// GitHub Pages, on its own subdomain: https://bhimintegers.kothariji.in/
 export default defineConfig({
-  site: "https://kothariji.github.io",
-  base: "/BhimIntegers",
+  site: "https://bhimintegers.kothariji.in",
+  base: "/",
   trailingSlash: "ignore",
 });
